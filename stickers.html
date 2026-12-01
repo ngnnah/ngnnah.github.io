@@ -15,10 +15,6 @@ permalink: /stickers/
     .stk-tools { position: sticky; top: 56px; z-index: 2; background: rgb(var(--wash) / 0.9);
       -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   }
-  @media (max-width: 759px) {   /* phone: the sheets in one row you swipe */
-    .stk-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
-    .stk-chips button { flex: none; }
-  }
   .stk-tools input { flex: 1 1 220px; min-width: 0; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--edge);
     background: var(--card); color: var(--ink); font: inherit; font-size: 0.95rem; }
   .stk-tools input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -37,6 +33,13 @@ permalink: /stickers/
   .stk-card .when { display: block; margin-top: 3px; font-size: 0.75rem; color: var(--mute); }
   .stk-card:target { background: rgb(var(--acc) / 0.12); box-shadow: 0 0 0 2px rgb(var(--acc) / 0.7); }
   .stk-empty { color: var(--mute); text-align: center; margin: 40px 0; }
+  @media (max-width: 759px) {   /* phone: the sheets in one row you swipe, two stickers a row */
+    .stk-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .stk-chips button { flex: none; }
+    .stk-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 10px; }
+    .stk-card { padding: 6px; }
+    .stk-card figcaption { font-size: 0.78rem; }
+  }
 </style>
 
 <div class="page">
