@@ -11,7 +11,8 @@
   position: absolute; left: 0; top: 0;
   height: auto;
   display: none;                  /* shown once the script has placed it */
-  pointer-events: auto;           /* so hover and the title tooltip work */
+  pointer-events: auto;           /* so hover, the title tooltip and the click work */
+  cursor: pointer;                /* a click opens it on /stickers/ */
   --r: 0deg;
   transform: rotate(var(--r));
   transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), filter 0.35s;

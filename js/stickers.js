@@ -120,6 +120,11 @@
     queued = true;
     requestAnimationFrame(function () { queued = false; layout(); });
   }
+  // A click opens the sticker on its own spot on the stickers page (/stickers/#<file name>).
+  layer.addEventListener("click", function (e) {
+    var s = e.target.closest(".stk");
+    if (s) location.href = "/stickers/#" + s.getAttribute("src").split("/").pop().replace(/\.webp$/, "");
+  });
   window.addEventListener("resize", relayout);
   window.addEventListener("load", relayout);
   // The page grows when fonts, images and the map load; follow it.
