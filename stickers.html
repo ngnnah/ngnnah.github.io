@@ -6,7 +6,7 @@ permalink: /stickers/
 {%- comment -%}
   Every sticker in _data/stickers.csv, each with its own address: /stickers/#<file name>.
   A sticker on the home page links here, and the one you clicked is lifted and outlined.
-  A search box and one button per sheet filter the grid; ?q=snow or ?sheet=myths opens filtered.
+  It opens on one card per sheet; ?sheet=myths opens a sheet, ?q=snow searches them all.
 {%- endcomment -%}
 <style>
   .stk-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 0; padding: 12px 0;
@@ -26,7 +26,8 @@ permalink: /stickers/
   .stk-count { font-size: 0.8rem; color: var(--mute); }
   .stk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px 20px; margin: 24px 0 60px; }
   .stk-card { margin: 0; padding: 12px; border-radius: 16px; text-align: center; scroll-margin-top: 200px; transition: background 0.3s, box-shadow 0.3s; }
-  .stk-card[hidden] { display: none; }
+  .stk-card[hidden], .stk-sheets[hidden] { display: none; }
+  .stk-cover figcaption { font-size: 0.95rem; color: var(--strong); }
   .stk-card a { display: block; }
   .stk-card img { width: 100%; height: auto; max-width: 360px; filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.22)); }
   .stk-card figcaption { margin-top: 8px; font-size: 0.85rem; line-height: 1.35; color: var(--body); }
@@ -49,10 +50,12 @@ permalink: /stickers/
   </header>
 
   <div class="stk-tools">
-    <input type="search" id="stk-q" placeholder="Search: snow, robot, onsen, kite…" aria-label="Search the stickers">
+    <input type="search" id="stk-q" placeholder="Search all: snow, robot, onsen, kite…" aria-label="Search the stickers">
     <span class="stk-count" id="stk-count" aria-live="polite"></span>
     <div class="stk-chips" id="stk-chips" role="group" aria-label="Sheets"></div>
   </div>
+
+  <div class="stk-grid stk-sheets" id="stk-sheets"></div>
 
   <div class="stk-grid" id="stk-grid">
     {%- for s in site.data.stickers %}
@@ -69,57 +72,78 @@ permalink: /stickers/
 </div>
 
 <script>
+/* The page opens on its sheets, one card each; a card or a button opens that sheet, at its own
+   address (?sheet=myths), and Back returns to the sheets. The search box looks through every sheet. */
 (function () {
   var NAMES = { maps: "Maps", code: "Code", water: "Water", myths: "Myths", street: "Street", train: "Training",
-    roots: "Roots", wonder: "Wonder", play: "Play", age: "Retired", now: "Retired" };
-  function label(sheet) {
-    if (NAMES[sheet]) return NAMES[sheet];
-    var m = sheet.match(/^holiday-(.+)$/);
-    var name = m ? m[1].replace("newyear", "New Year").replace("bake", "Baking") : sheet;
-    return (m ? "Holiday: " : "") + name.charAt(0).toUpperCase() + name.slice(1);
+    roots: "Roots", wonder: "Wonder", play: "Play", retired: "Retired", newyear: "New Year", bake: "Baking" };
+  function keyOf(sheet) { return sheet === "age" || sheet === "now" ? "retired" : sheet; }
+  function label(key) {
+    var m = key.match(/^holiday-(.+)$/), k = m ? m[1] : key;
+    var name = NAMES[k] || k.charAt(0).toUpperCase() + k.slice(1);
+    return m ? "Holiday: " + name : name;
   }
   var cards = Array.prototype.slice.call(document.querySelectorAll(".stk-card"));
   var q = document.getElementById("stk-q"), chips = document.getElementById("stk-chips");
+  var sheets = document.getElementById("stk-sheets");
   var count = document.getElementById("stk-count"), empty = document.getElementById("stk-empty");
   cards.forEach(function (c) {
-    c.dataset.group = label(c.dataset.sheet);
-    c.dataset.text = (c.textContent + " " + c.dataset.group).toLowerCase();
+    c.dataset.key = keyOf(c.dataset.sheet);
+    c.dataset.text = (c.textContent + " " + label(c.dataset.key)).toLowerCase();
   });
 
-  // One button per group, in the table's order: All, the holiday sheets, the everyday ones, Retired last.
-  var groups = [];
-  cards.forEach(function (c) { if (groups.indexOf(c.dataset.group) < 0) groups.push(c.dataset.group); });
-  groups.sort(function (a, b) {
-    function rank(g) { return g === "Retired" ? 2 : g.indexOf("Holiday") === 0 ? 0 : 1; }
-    return rank(a) - rank(b);
-  });
-  var params = new URLSearchParams(location.search), current = "All";
-  var want = params.get("sheet");
-  ["All"].concat(groups).forEach(function (g) {
+  // The sheets in order: holiday ones first while it's the season, then the everyday ones, Retired last.
+  var md = new Date().toISOString().slice(5, 10), season = md >= "11-28" || md <= "01-31";
+  var keys = [];
+  cards.forEach(function (c) { if (keys.indexOf(c.dataset.key) < 0) keys.push(c.dataset.key); });
+  function rank(k) { return k === "retired" ? 3 : k.indexOf("holiday-") === 0 ? (season ? 0 : 2) : 1; }
+  keys.sort(function (a, b) { return rank(a) - rank(b); });
+
+  var current = "";   // "" = the sheets overview
+  function open(key, push) {
+    current = key; q.value = "";
+    if (push) history.pushState(null, "", key ? "?sheet=" + key : location.pathname);
+    apply(); window.scrollTo(0, 0);
+  }
+
+  ["", ].concat(keys).forEach(function (k) {
     var b = document.createElement("button");
-    b.type = "button"; b.textContent = g;
-    b.addEventListener("click", function () { current = g; apply(); });
+    b.type = "button"; b.dataset.key = k; b.textContent = k ? label(k) : "All sheets";
+    b.addEventListener("click", function () { open(k, true); });
     chips.appendChild(b);
-    if (want && cards.some(function (c) { return c.dataset.sheet === want && c.dataset.group === g; })) current = g;
   });
-  if (params.get("q")) q.value = params.get("q");
+  keys.forEach(function (k) {   // one card per sheet: its first sticker, its name, how many
+    var mine = cards.filter(function (c) { return c.dataset.key === k; });
+    var f = document.createElement("figure");
+    f.className = "stk-card stk-cover";
+    f.innerHTML = '<a href="?sheet=' + k + '"><img src="' + mine[0].querySelector("img").getAttribute("src") +
+      '" alt="" loading="lazy"></a><figcaption>' + label(k) + '<span class="when">' + mine.length + ' stickers</span></figcaption>';
+    f.querySelector("a").addEventListener("click", function (e) { e.preventDefault(); open(k, true); });
+    sheets.appendChild(f);
+  });
 
   function apply() {
     var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    var overview = !current && !words.length;
+    sheets.hidden = !overview;
     cards.forEach(function (c) {
-      var ok = (current === "All" ? c.dataset.group !== "Retired" : c.dataset.group === current) &&
-        words.every(function (w) { return c.dataset.text.indexOf(w) >= 0; });
+      var ok = !overview && (words.length
+        ? (c.dataset.key !== "retired" || current === "retired") && words.every(function (w) { return c.dataset.text.indexOf(w) >= 0; })
+        : c.dataset.key === current);
       c.hidden = !ok; if (ok) shown++;
     });
-    Array.prototype.forEach.call(chips.children, function (b) { b.setAttribute("aria-pressed", b.textContent === current); });
-    count.textContent = shown + (shown === 1 ? " sticker" : " stickers");
-    empty.hidden = shown > 0;
+    Array.prototype.forEach.call(chips.children, function (b) { b.setAttribute("aria-pressed", !words.length && b.dataset.key === current); });
+    count.textContent = overview ? keys.length + " sheets" : shown + (shown === 1 ? " sticker" : " stickers");
+    empty.hidden = overview || shown > 0;
   }
   q.addEventListener("input", apply);
+  window.addEventListener("popstate", function () { current = new URLSearchParams(location.search).get("sheet") || ""; apply(); });
 
-  // Arriving at one sticker (/stickers/#name): make sure its group is showing.
+  // Arriving: ?sheet=myths opens that sheet, ?q=robot searches, #myths-02 opens its sheet at that sticker.
+  var params = new URLSearchParams(location.search);
   var target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target && target.dataset.group === "Retired") current = "Retired";
+  current = target ? target.dataset.key : (keys.indexOf(params.get("sheet")) >= 0 ? params.get("sheet") : "");
+  if (params.get("q")) q.value = params.get("q");
   apply();
   if (target) target.scrollIntoView({ block: "center" });
 })();
