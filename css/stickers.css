@@ -1,5 +1,5 @@
-/* Sticker decor for the home page: nine "ages" (small, little to grown up as you scroll)
-   and eight "now" stickers (bigger, glowing, bobbing) in the side margins.
+/* Sticker decor for the home page: nine "ages" down the left margin
+   and eight "now" stickers (glowing, bobbing) down the right.
    Placement is done by js/stickers.js; this file only styles. */
 
 .stickers {
@@ -12,8 +12,8 @@
   height: auto;
   display: none;                  /* shown once the script has placed it */
   pointer-events: auto;           /* so hover and the title tooltip work */
-  --r: 0deg; --dy: 0px;
-  transform: translateY(var(--dy)) rotate(var(--r));
+  --r: 0deg;
+  transform: rotate(var(--r));
   transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), filter 0.35s;
   will-change: transform;
   user-select: none; -webkit-user-drag: none;
@@ -43,7 +43,7 @@
 
 /* hover: straighten and lift a little */
 .stickers .stk:hover {
-  transform: translateY(calc(var(--dy) - 5px)) rotate(0deg) scale(1.05);
+  transform: translateY(-5px) rotate(0deg) scale(1.05);
   opacity: 1;
 }
 .stickers .stk-now:hover {
@@ -61,7 +61,7 @@
 }
 
 /* the margins are too narrow below this; the script also hides what doesn't fit */
-@media (max-width: 1239px) { .stickers { display: none; } }
+@media (max-width: 1179px) { .stickers { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .stickers .stk-now { animation: none; }
