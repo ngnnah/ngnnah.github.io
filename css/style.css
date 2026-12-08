@@ -331,24 +331,27 @@ html { overflow-x: clip; }
 /* pinned to the top while the page scrolls, so the theme switch is always in reach */
 .topbar { position: sticky; top: 0; z-index: 30; background: rgb(var(--wash) / 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--edge); transition: box-shadow 0.3s ease; }
 .topbar.scrolled { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
-/* Holiday: a few of my holiday stickers, faint, in the top bar's gaps and margins, November 28
-   to January 31 only (the theme script sets data-season; ?season=holiday previews it). The
-   first layer is a wash of the bar's colour that fades the stickers under it. The middle ones
-   show from 900px, the ones in the side margins from 1200px, none on phones, where the nav
-   needs the room. */
+/* Holiday: four of my holiday stickers, faint, in the top bar, November 28 to January 31 only
+   (the theme script sets data-season; ?season=holiday previews it). The first layer is a wash
+   of the bar's colour that fades the stickers under it. From 900px, two sit in the gap between
+   the name and the links, at its thirds: the gap's centre is 110px left of the window's centre
+   at every width, since the bar is centred and the name and links keep their widths. From
+   1200px, where each side margin is at least 120px, one sits in the middle of each:
+   25% - 250px (and 75% + 250px) centres a 40px sticker outside the 1000px bar. None on phones,
+   where the nav needs the room. I And AI's index.html has the same rules; change both together. */
 @media (min-width: 900px) {
   [data-season="holiday"] .topbar {
-    background-image: linear-gradient(rgb(var(--wash) / 0.55), rgb(var(--wash) / 0.55)), url("/images/stickers/holiday-snow-03.webp"), url("/images/stickers/holiday-code-04.webp"), url("/images/stickers/holiday-lights-11.webp");
+    background-image: linear-gradient(rgb(var(--wash) / 0.55), rgb(var(--wash) / 0.55)), url("/images/stickers/holiday-code-04.webp"), url("/images/stickers/holiday-lights-11.webp");
     background-repeat: no-repeat;
-    background-position: 0 0, calc(50% - 215px) center, calc(50% - 150px) center, calc(50% - 80px) center;
-    background-size: 100% 100%, 30px, 38px, 32px;
+    background-position: 0 0, calc(50% - 185px) center, calc(50% - 35px) center;
+    background-size: 100% 100%, 34px, 38px;
   }
 }
 @media (min-width: 1200px) {
   [data-season="holiday"] .topbar {
-    background-image: linear-gradient(rgb(var(--wash) / 0.55), rgb(var(--wash) / 0.55)), url("/images/stickers/holiday-snow-03.webp"), url("/images/stickers/holiday-code-04.webp"), url("/images/stickers/holiday-lights-11.webp"), url("/images/stickers/holiday-snow-06.webp"), url("/images/stickers/holiday-newyear-08.webp"), url("/images/stickers/holiday-markets-08.webp"), url("/images/stickers/holiday-code-09.webp");
-    background-position: 0 0, calc(50% - 215px) center, calc(50% - 150px) center, calc(50% - 80px) center, 14px center, 64px center, calc(100% - 52px) center, calc(100% - 100px) center;
-    background-size: 100% 100%, 30px, 38px, 32px, 40px, 30px, 38px, 30px;
+    background-image: linear-gradient(rgb(var(--wash) / 0.55), rgb(var(--wash) / 0.55)), url("/images/stickers/holiday-code-04.webp"), url("/images/stickers/holiday-lights-11.webp"), url("/images/stickers/holiday-snow-06.webp"), url("/images/stickers/holiday-markets-08.webp");
+    background-position: 0 0, calc(50% - 185px) center, calc(50% - 35px) center, calc(25% - 250px) center, calc(75% + 250px) center;
+    background-size: 100% 100%, 34px, 38px, 40px, 40px;
   }
 }
 /* the name, links and switch on solid pills with a holiday edge: berry red
