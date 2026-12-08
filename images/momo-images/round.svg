@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="100%" role="img" aria-label="One round in five steps: an idea in my notes, Claude Code writes ten prompts at once, Codex draws ten pictures in under five minutes, I rate them in Momo-Images on my phone, and the Mac brings the ratings back for Claude to file; my picks and notes start the next round." font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="880" height="340" fill="#f6ecd8"/>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="10" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#4a3a2a"/></marker></defs>
+<text x="40" y="64" font-size="32" font-weight="800" fill="#2b2118">One round</text>
+<path d="M772 144 C772 70, 108 70, 108 140" fill="none" stroke="#4a3a2a" stroke-width="4" stroke-dasharray="10 9" marker-end="url(#a)"/>
+<text x="440" y="128" font-size="20" font-weight="700" fill="#4a3a2a" text-anchor="middle">my picks and notes start the next round</text>
+<g stroke="#2b2118" stroke-width="4">
+<rect x="40" y="150" width="136" height="90" rx="12" fill="#fff8ea"/>
+<rect x="206" y="150" width="136" height="90" rx="12" fill="#2f5288"/>
+<rect x="372" y="150" width="136" height="90" rx="12" fill="#3c5a3f"/>
+<rect x="538" y="150" width="136" height="90" rx="12" fill="#fff8ea"/>
+<rect x="704" y="150" width="136" height="90" rx="12" fill="#2f5288"/>
+</g>
+<g font-size="24" font-weight="800" text-anchor="middle">
+<text x="108" y="190" fill="#2b2118">1 Idea</text>
+<text x="274" y="190" fill="#fff8ea">2 Prompts</text>
+<text x="440" y="190" fill="#fff8ea">3 Draw</text>
+<text x="606" y="190" fill="#2b2118">4 Rate</text>
+<text x="772" y="190" fill="#fff8ea">5 File</text>
+</g>
+<g font-size="18" text-anchor="middle">
+<text x="108" y="220" fill="#2b2118">my notes</text>
+<text x="274" y="220" fill="#fff8ea">Claude Code</text>
+<text x="440" y="220" fill="#fff8ea">Codex</text>
+<text x="606" y="220" fill="#2b2118">Momo-Images</text>
+<text x="772" y="220" fill="#fff8ea">my Mac</text>
+</g>
+<g stroke="#4a3a2a" stroke-width="5" marker-end="url(#a)"><path d="M180 195 H198"/><path d="M346 195 H364"/><path d="M512 195 H530"/><path d="M678 195 H696"/></g>
+<g font-size="18" fill="#574837" text-anchor="middle">
+<text x="108" y="272">one line</text><text x="108" y="296">in a table</text>
+<text x="274" y="272">ten writer</text><text x="274" y="296">agents at once</text>
+<text x="440" y="272">ten pictures,</text><text x="440" y="296">under 5 minutes</text>
+<text x="606" y="272">score, picks,</text><text x="606" y="296">a few words</text>
+<text x="772" y="272">back in 30 s;</text><text x="772" y="296">Claude commits</text>
+</g>
+</svg>
