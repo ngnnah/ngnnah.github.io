@@ -331,10 +331,26 @@ html { overflow-x: clip; }
 /* pinned to the top while the page scrolls, so the theme switch is always in reach */
 .topbar { position: sticky; top: 0; z-index: 30; background: rgb(var(--wash) / 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--edge); transition: box-shadow 0.3s ease; }
 .topbar.scrolled { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
-/* Holiday: holiday emojis across the whole top bar, November 28 to January 31 only (the
-   theme script sets data-season; ?season=holiday previews it). */
-[data-season="holiday"] .topbar { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='660' height='60'%3E%3Cg opacity='.42' font-family='Apple Color Emoji%2CSegoe UI Emoji%2CNoto Color Emoji%2Csans-serif' text-anchor='middle'%3E%3Ctext x='22' y='40' font-size='24' transform='rotate%28-6 22 40%29'%3E%F0%9F%8E%84%3C/text%3E%3Ctext x='78' y='16' font-size='11' transform='rotate%280 78 16%29'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3Ctext x='136' y='42' font-size='21' transform='rotate%280 136 42%29'%3E%F0%9F%A6%8C%3C/text%3E%3Ctext x='196' y='22' font-size='13' transform='rotate%2820 196 22%29'%3E%F0%9F%8D%AC%3C/text%3E%3Ctext x='250' y='44' font-size='16' transform='rotate%286 250 44%29'%3E%F0%9F%8E%81%3C/text%3E%3Ctext x='302' y='18' font-size='11' transform='rotate%280 302 18%29'%3E%E2%AD%90%3C/text%3E%3Ctext x='356' y='40' font-size='22' transform='rotate%28-4 356 40%29'%3E%E2%9B%84%3C/text%3E%3Ctext x='414' y='22' font-size='14' transform='rotate%28-12 414 22%29'%3E%F0%9F%94%94%3C/text%3E%3Ctext x='468' y='42' font-size='17' transform='rotate%288 468 42%29'%3E%F0%9F%A7%A6%3C/text%3E%3Ctext x='520' y='26' font-size='15' transform='rotate%280 520 26%29'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3Ctext x='578' y='40' font-size='19' transform='rotate%280 578 40%29'%3E%F0%9F%8E%85%3C/text%3E%3Ctext x='630' y='20' font-size='12' transform='rotate%280 630 20%29'%3E%F0%9F%8F%AE%3C/text%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: 0 center; }
-[data-theme="dark"][data-season="holiday"] .topbar { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='660' height='60'%3E%3Cg opacity='.5' font-family='Apple Color Emoji%2CSegoe UI Emoji%2CNoto Color Emoji%2Csans-serif' text-anchor='middle'%3E%3Ctext x='22' y='40' font-size='24' transform='rotate%28-6 22 40%29'%3E%F0%9F%8E%84%3C/text%3E%3Ctext x='78' y='16' font-size='11' transform='rotate%280 78 16%29'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3Ctext x='136' y='42' font-size='21' transform='rotate%280 136 42%29'%3E%F0%9F%A6%8C%3C/text%3E%3Ctext x='196' y='22' font-size='13' transform='rotate%2820 196 22%29'%3E%F0%9F%8D%AC%3C/text%3E%3Ctext x='250' y='44' font-size='16' transform='rotate%286 250 44%29'%3E%F0%9F%8E%81%3C/text%3E%3Ctext x='302' y='18' font-size='11' transform='rotate%280 302 18%29'%3E%E2%AD%90%3C/text%3E%3Ctext x='356' y='40' font-size='22' transform='rotate%28-4 356 40%29'%3E%E2%9B%84%3C/text%3E%3Ctext x='414' y='22' font-size='14' transform='rotate%28-12 414 22%29'%3E%F0%9F%94%94%3C/text%3E%3Ctext x='468' y='42' font-size='17' transform='rotate%288 468 42%29'%3E%F0%9F%A7%A6%3C/text%3E%3Ctext x='520' y='26' font-size='15' transform='rotate%280 520 26%29'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3Ctext x='578' y='40' font-size='19' transform='rotate%280 578 40%29'%3E%F0%9F%8E%85%3C/text%3E%3Ctext x='630' y='20' font-size='12' transform='rotate%280 630 20%29'%3E%F0%9F%8F%AE%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+/* Holiday: a few of my holiday stickers, faint, in the top bar's gaps and margins, November 28
+   to January 31 only (the theme script sets data-season; ?season=holiday previews it). The
+   first layer is a wash of the bar's colour that fades the stickers under it. The middle ones
+   show from 900px, the ones in the side margins from 1200px, none on phones, where the nav
+   needs the room. */
+@media (min-width: 900px) {
+  [data-season="holiday"] .topbar {
+    background-image: linear-gradient(rgb(var(--wash) / 0.55), rgb(var(--wash) / 0.55)), url("/images/stickers/holiday-snow-03.webp"), url("/images/stickers/holiday-code-04.webp"), url("/images/stickers/holiday-lights-11.webp");
+    background-repeat: no-repeat;
+    background-position: 0 0, calc(50% - 215px) center, calc(50% - 150px) center, calc(50% - 80px) center;
+    background-size: 100% 100%, 30px, 38px, 32px;
+  }
+}
+@media (min-width: 1200px) {
+  [data-season="holiday"] .topbar {
+    background-image: linear-gradient(rgb(var(--wash) / 0.55), rgb(var(--wash) / 0.55)), url("/images/stickers/holiday-snow-03.webp"), url("/images/stickers/holiday-code-04.webp"), url("/images/stickers/holiday-lights-11.webp"), url("/images/stickers/holiday-snow-06.webp"), url("/images/stickers/holiday-newyear-08.webp"), url("/images/stickers/holiday-markets-08.webp"), url("/images/stickers/holiday-code-09.webp");
+    background-position: 0 0, calc(50% - 215px) center, calc(50% - 150px) center, calc(50% - 80px) center, 14px center, 64px center, calc(100% - 52px) center, calc(100% - 100px) center;
+    background-size: 100% 100%, 30px, 38px, 32px, 40px, 30px, 38px, 30px;
+  }
+}
 /* the name, links and switch on solid pills with a holiday edge: berry red
    around each, holly green for the page you're on, gold on hover */
 [data-season="holiday"] .topbar .brand { background: rgb(var(--wash) / 0.96); padding: 3px 12px 3px 4px; border-radius: 999px; border: 1px solid rgb(200 64 52 / 0.45); }
