@@ -1,18 +1,16 @@
 ---
 layout: post
-title: "Momo-Images: my picture workshop with two agents"
+title: "Momo-Images: my image gen workshop, a loop of two agents and my ratings"
 date: 2026-12-08
 ---
 
-Claude Code writes the prompts, Codex draws, and I rate each picture on my phone in our app, Momo-Images. Since October 30: 223 ideas, about 1,700 pictures.
+I run image generation as a loop. Claude Code writes the prompts, Codex draws, and I rate each picture on my phone in Momo-Images. Then I iterate from my picks and notes. Since October 30: 223 ideas, about 1,700 pictures.
 
 <img src="/images/momo-images/round.svg" alt="One round in five steps: an idea in my notes, Claude Code writes ten prompts at once, Codex draws ten pictures in under five minutes, I rate them in Momo-Images, and the Mac brings the ratings back for Claude to file; my picks and notes start the next round" style="width:100%;border-radius:8px;margin:16px 0">
 
-- Ten pictures a round, back in under five minutes.
-- I score each out of 5, pick the panels to keep, and add a few words.
-- My Mac brings the ratings back in 30 seconds. The next round starts from my picks.
+A round is ten pictures, back in under five minutes. I score each out of 5, pick the panels to keep and add a few words. My Mac brings the ratings back in 30 seconds.
 
-## One series, four rounds
+## One series, round by round
 
 A young family, small in a big landscape. One feeling per picture, two or three painting styles blended. No photos used.
 
@@ -50,5 +48,3 @@ A fix is a round too. My note: Mom has three hands. The redo asked for exactly t
 - Painted styles keep all three of our faces; realistic photos mostly lose them.
 - Six panels telling one story beat six postcards.
 - A redo starts fresh. Attaching the last picture copies its faults.
-
-This site's maps, its [stickers](/stickers/) and the places in [Momo Seek](/2026/12/02/momo-seek.html) came from the same workshop. The app holds our family photos, so it stays private.

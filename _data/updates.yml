@@ -1,30 +1,25 @@
 # Newest update at the top
-- title: "2026 early winter: a shelf and a picture workshop"
-  date: 2026-12-08
+- title: "2026 winter: a shelf and a workshop"
+  date: 2026-12-09
   content: |
     **Working on**:
-    - [own-shelf](https://github.com/ngnnah/own-shelf), my reading app: PDFs, articles, web links and Kindle notes on one shelf, with highlights, notes and export. [What it does](/2026/12/08/own-shelf.html)
-    - Momo-Images, my picture workshop: Claude Code writes the prompts, Codex draws, and I rate on my phone. [How a round works](/2026/12/08/momo-images.html)
+    - [own-shelf](https://github.com/ngnnah/own-shelf), my digital brain: readings and notes from the web and from paper, all on one shelf. [What it does](/2026/12/08/own-shelf.html)
+    - Momo-Images, my image gen workshop: Claude Code writes the prompts, Codex draws, I rate, then iterate. [How a round works](/2026/12/08/momo-images.html)
     - [Momo Seek](/2026/12/02/momo-seek.html), a hidden-object game we play over a call.
-    - This site's painted maps and [stickers](/stickers/) came out of that workshop too.
-
-- title: "2026 late fall: painting my corner of the web"
-  date: 2026-11-29
-  content: |
-    **Working on**:
-    - This site has a new look: a painted map for the home page and one for [I And AI](https://ngnnah.github.io/I-And-AI/), each section a place on it, golden hour by day and blue hour by night. The art comes from my image gen workshop where every prompt, photo and result are kept together.
-    - [Stickers](/stickers/) of me in this page's margins (six a day). [How they're made and served](/2026/12/01/stickers.html)
+    - Holiday [stickers](/stickers/) in this page's margins until the end of January.
     - The [live desk](https://ngnnah.github.io/I-And-AI/projects/live-desk/setup/) and [PR Spotlight](/2026/11/24/pr-spotlight.html), still in daily use.
 
 
 - title: "2026 fall: directing a crew of agents"
-  date: 2026-10-30
+  date: 2026-11-29
   content: |
     **Working on**:
     - The live-desk rule: each agent session keeps one markdown board, and I answer on it with `>>`. [The short story](/2026/10/30/the-director-and-the-live-desk.html)
       - [The &gt;&gt; Director](https://ngnnah.github.io/I-And-AI/projects/live-desk/), a picture-book deck about it
       - [Live desk setup](https://ngnnah.github.io/I-And-AI/projects/live-desk/setup/), one paste to try it
     - PR Spotlight: every merged PR gets a picture of its people and a lesson; reviewers star. [The short story](/2026/11/24/pr-spotlight.html) · [the deck](https://ngnnah.github.io/I-And-AI/projects/pr-spotlight/)
+    - This site has a new look: a painted map for the home page and one for [I And AI](https://ngnnah.github.io/I-And-AI/), each section a place on it, golden hour by day and blue hour by night. The art comes from my image gen workshop where every prompt, photo and result are kept together.
+    - [Stickers](/stickers/) of me in this page's margins (six a day). [How they're made and served](/2026/12/01/stickers.html)
 
 
 - title: "2025 PART 2: Spring is in full swing, and summer is fast approaching!"
